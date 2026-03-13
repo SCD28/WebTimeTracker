@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --line: #d6dae1;
+  --text: #16202a;
+  --muted: #5c6773;
+  --soft: #eef1f5;
+  --accent: #2f4f4f;
+  --accent-soft: #dbe7e7;
+  --danger: #8a3434;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 380px;
+  background: linear-gradient(180deg, #f6f7f9 0%, #eceff3 100%);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+.popup-shell {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.popup-header,
+.section-heading,
+.site-row,
+.tag-item,
+.inline-form,
+.hero-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.popup-header h1,
+.section-heading h2,
+.hero-value,
+.active-domain,
+.site-row strong {
+  margin: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 8px 20px rgba(22, 32, 42, 0.05);
+}
+
+.hero-panel {
+  align-items: flex-end;
+}
+
+.hero-value {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+
+.hero-caption,
+.section-label,
+.site-meta,
+.empty-state,
+.form-feedback,
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow,
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ghost-link,
+.tag-item button,
+.danger-button,
+.inline-form button {
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ghost-link {
+  padding: 8px 12px;
+  background: var(--soft);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.status-pill,
+.muted-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.active-domain {
+  font-size: 0.95rem;
+}
+
+.site-list,
+.tag-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.site-item {
+  display: grid;
+  gap: 8px;
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #466666 0%, #718989 100%);
+}
+
+.inline-form input {
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfbfc;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.inline-form button,
+.danger-button {
+  padding: 10px 12px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.tag-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.tag-item button {
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--danger);
+}
+
+.tag-empty {
+  color: var(--muted);
+}
+
+.danger-button {
+  background: #7f4040;
+}
+
+.form-feedback[data-variant='error'] {
+  color: var(--danger);
+}
+
+.form-feedback[data-variant='success'] {
+  color: #2b5a3a;
+}

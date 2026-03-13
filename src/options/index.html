@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebTimeTracker - Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="options-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Parametres</p>
+          <h1>WebTimeTracker</h1>
+          <p class="lead">
+            L’extension mesure uniquement le temps passe sur l’onglet actif quand la fenetre Edge
+            est focalisee.
+          </p>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="section-heading">
+            <h2>Vue d’ensemble</h2>
+            <span id="active-site" class="status-pill">Aucun site actif</span>
+          </div>
+          <p id="cumulative-total" class="metric-value">0 min</p>
+          <p class="metric-caption">Temps cumule enregistre depuis l’installation.</p>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <h2>Reglages</h2>
+          </div>
+          <label class="toggle-row">
+            <span>Ignorer les pages internes du navigateur</span>
+            <input id="ignore-internal" type="checkbox" />
+          </label>
+          <label class="toggle-row">
+            <span>Suivre les URLs locales `file://`</span>
+            <input id="track-files" type="checkbox" />
+          </label>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Activite sur 7 jours</h2>
+          <span class="muted-chip">Lecture seule</span>
+        </div>
+        <ul id="seven-day-list" class="activity-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Domaines exclus</h2>
+          <span class="muted-chip">Liste complete</span>
+        </div>
+        <form id="exclude-form" class="inline-form">
+          <input id="exclude-input" type="text" placeholder="exemple.com" autocomplete="off" />
+          <button type="submit">Ajouter</button>
+        </form>
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+        <ul id="excluded-domains" class="excluded-list"></ul>
+      </section>
+
+      <section class="panel info-panel">
+        <h2>Fonctionnement</h2>
+        <p>
+          Le suivi est base sur le domaine normalise. Le temps est ajoute avant chaque changement
+          d’onglet, perte de focus, fermeture ou synchronisation periodique du service worker.
+        </p>
+        <p>
+          Les pages internes (`edge://`, `chrome://`, `about:`), les pages d’extension et les URLs
+          non supportees sont ignorees par defaut.
+        </p>
+      </section>
+
+      <button id="reset-all-button" class="danger-button" type="button">
+        Reinitialiser toutes les donnees
+      </button>
+    </main>
+
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

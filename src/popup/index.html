@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebTimeTracker</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <p class="eyebrow">Extension Edge</p>
+          <h1>WebTimeTracker</h1>
+        </div>
+        <a class="ghost-link" href="/options.html" target="_blank" rel="noreferrer">Options</a>
+      </header>
+
+      <section class="panel hero-panel">
+        <p class="section-label">Temps total aujourd'hui</p>
+        <strong id="today-total" class="hero-value">0 min</strong>
+        <p id="today-label" class="hero-caption"></p>
+      </section>
+
+      <section class="panel active-panel">
+        <div class="section-heading">
+          <h2>Session en cours</h2>
+          <span id="active-status" class="status-pill">Aucun site actif</span>
+        </div>
+        <p id="active-domain" class="active-domain">Aucun domaine suivi pour le moment.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Top des sites</h2>
+          <span id="cumulative-total" class="muted-chip">Total cumule : 0 min</span>
+        </div>
+        <ul id="top-sites" class="site-list"></ul>
+        <p id="empty-state" class="empty-state">Aucune statistique disponible pour aujourd'hui.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Domaines exclus</h2>
+          <span class="muted-chip">Popup rapide</span>
+        </div>
+        <form id="exclude-form" class="inline-form">
+          <input id="exclude-input" type="text" placeholder="exemple.com" autocomplete="off" />
+          <button type="submit">Ajouter</button>
+        </form>
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+        <ul id="excluded-domains" class="tag-list"></ul>
+      </section>
+
+      <button id="reset-button" class="danger-button" type="button">
+        Reinitialiser les statistiques
+      </button>
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

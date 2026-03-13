@@ -1,0 +1,19 @@
+{
+  "name": "web-time-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extension Microsoft Edge Manifest V3 pour suivre le temps actif passe sur les sites web.",
+  "scripts": {
+    "build": "vite build && node scripts/copy-extension-files.mjs",
+    "dev": "vite build --watch",
+    "copy:extension": "node scripts/copy-extension-files.mjs",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.8"
+  }
+}
